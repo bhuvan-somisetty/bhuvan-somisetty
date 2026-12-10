@@ -5,7 +5,7 @@
 </picture>
 
 <p align="center">
-  <img src="./assets/stats.svg" width="100%" alt="Merged pull requests in projects I don't own, updated daily" />
+  <img src="./assets/stats.svg?v=2" width="100%" alt="Merged pull requests in projects I don't own, updated daily" />
 </p>
 
 <br />
