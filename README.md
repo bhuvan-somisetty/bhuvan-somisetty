@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg" />
-  <img alt="Always choose the harder right than the easier wrong. Easy choices don't build legends, but hard choices do." src="dark_mode.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="light_mode.svg?v=2" />
+  <img alt="Always choose the harder right than the easier wrong. Easy choices don't build legends, but hard choices do." src="dark_mode.svg?v=2" />
 </picture>
 
 <p align="center">
