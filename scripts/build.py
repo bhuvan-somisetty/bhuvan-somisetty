@@ -161,7 +161,7 @@ def load_stats(offline):
 
 
 def build_stats(stats):
-    h = 168
+    h = 152
     cells = [
         (f"{stats['merged']}", "merged pull requests", "in projects I don't own"),
         (f"{stats['repos']}", "repositories", "outside my own account"),
@@ -176,9 +176,6 @@ def build_stats(stats):
         body += text(x, 80, number, 46, RED if i == 0 else INK, SANS, 300)
         body += text(x, 106, label, 14, INK)
         body += text(x, 126, sub, 13, MUTED)
-    body += text(
-        W - 28, h - 18, f"updated {stats['updated']} from the GitHub search API", 11, FAINT, MONO, anchor="end"
-    )
     write("stats.svg", svg(W, h, body, title=f"{stats['merged']} merged pull requests in {stats['repos']} repositories"))
 
 
