@@ -14,6 +14,7 @@ import collections
 import re
 import datetime
 import json
+import math
 import os
 import pathlib
 import sys
@@ -181,9 +182,20 @@ def build_stats(stats):
     write("stats.svg", svg(W, h, body, title=f"{stats['merged']} merged pull requests in {stats['repos']} repositories"))
 
 
+def wave(x_from, x_to, mid, amp, length, phase=0.0):
+    pts = []
+    steps = int(abs(x_to - x_from))
+    for k in range(steps + 1):
+        x = x_from + (x_to - x_from) * k / steps
+        pts.append(f"{x:.1f},{mid + amp * math.sin(2 * math.pi * (x - x_from) / length + phase):.1f}")
+    return "M" + " L".join(pts)
+
+
 def build_portfolio_button():
-    # clay style: a red pill with a soft drop shadow and inner light and shade
-    w, h, x, y, bw, bh = 360, 96, 20, 14, 320, 62
+    # a red clay pill in the middle, with waves running out to both edges
+    w, h, bw, bh = W, 96, 300, 62
+    x, y = (w - bw) / 2, 14
+    mid = y + bh / 2
     serif = "'Playfair', Georgia, serif"
     defs = (
         '<filter id="drop" x="-20%" y="-40%" width="140%" height="190%">'
@@ -197,12 +209,27 @@ def build_portfolio_button():
         '<feFlood flood-color="#7A1416" flood-opacity="0.8"/><feComposite operator="in" in2="sh" result="shade"/>'
         '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="light"/><feMergeNode in="shade"/></feMerge>'
         "</filter>"
+        f'<linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{RED}" stop-opacity="0"/><stop offset="1" stop-color="{RED}"/></linearGradient>'
+        f'<linearGradient id="fadeR" x1="1" y1="0" x2="0" y2="0">'
+        f'<stop offset="0" stop-color="{RED}" stop-opacity="0"/><stop offset="1" stop-color="{RED}"/></linearGradient>'
+        f'<linearGradient id="creamL" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{INK}" stop-opacity="0"/><stop offset="1" stop-color="{INK}" stop-opacity="0.45"/></linearGradient>'
+        f'<linearGradient id="creamR" x1="1" y1="0" x2="0" y2="0">'
+        f'<stop offset="0" stop-color="{INK}" stop-opacity="0"/><stop offset="1" stop-color="{INK}" stop-opacity="0.45"/></linearGradient>'
     )
+    gap = 14
+    left = (12, x - gap)
+    right = (w - 12, x + bw + gap)
+    waves = ""
+    for (a, b), red, cream in ((left, "fadeL", "creamL"), (right, "fadeR", "creamR")):
+        waves += f'<path d="{wave(b, a, mid, 15, 96)}" fill="none" stroke="url(#{red})" stroke-width="3" stroke-linecap="round"/>'
+        waves += f'<path d="{wave(b, a, mid, 9, 96, 2.4)}" fill="none" stroke="url(#{cream})" stroke-width="1.4" stroke-linecap="round"/>'
     body = (
         f"<style>{font_face('Playfair', 'playfair-italic.woff', 'italic')}</style>"
-        f'<g filter="url(#drop)"><rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="31" fill="{RED}" filter="url(#clay)"/></g>'
-        + text(x + 34, y + 40, "Personal portfolio", 24, "#FFF4EA", serif, 500, extra='font-style="italic"')
-        + text(x + bw - 32, y + 39, "→", 22, "#FFF4EA", SANS, 400, anchor="end")
+        + waves
+        + f'<g filter="url(#drop)"><rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="31" fill="{RED}" filter="url(#clay)"/></g>'
+        + text(w / 2, y + 40, "Personal portfolio", 25, "#FFF4EA", serif, 500, anchor="middle", extra='font-style="italic"')
     )
     write("portfolio.svg", svg(w, h, body, defs=defs, title="Personal portfolio"))
 
