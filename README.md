@@ -11,7 +11,7 @@
 <br />
 
 <p align="center">
-  <a href="https://bhuvansomisetty.vercel.app"><img src="./assets/portfolio.svg" height="60" alt="Personal portfolio" /></a>
+  <a href="https://bhuvansomisetty.vercel.app"><img src="./assets/portfolio.svg" height="96" alt="Personal portfolio" /></a>
 </p>
 
 <br />
