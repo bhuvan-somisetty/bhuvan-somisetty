@@ -182,12 +182,13 @@ def build_stats(stats):
 
 
 def build_portfolio_button():
-    w, h = 300, 52
+    w, h = 320, 60
+    serif = "'Playfair', Georgia, serif"
     body = (
-        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="26" fill="{PANEL}" stroke="{RED}"/>'
-        f'<circle cx="28" cy="26" r="4" fill="{RED}"/>'
-        + text(46, 32, "Personal portfolio", 16, INK, SANS, 500)
-        + text(w - 28, 32, "→", 18, RED, SANS, 500, anchor="end")
+        f"<style>{font_face('Playfair', 'playfair-italic.woff', 'italic')}</style>"
+        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="30" fill="{INK}" stroke="{INK}"/>'
+        + text(34, 39, "Personal portfolio", 24, BG, serif, 500, extra='font-style="italic"')
+        + text(w - 32, 38, "→", 22, RED, SANS, 400, anchor="end")
     )
     write("portfolio.svg", svg(w, h, body, title="Personal portfolio"))
 
