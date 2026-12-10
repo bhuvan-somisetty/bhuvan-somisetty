@@ -182,7 +182,7 @@ def build_stats(stats):
 
 
 def build_portfolio_button():
-    # clay style: a cream pill with a soft drop shadow and inner light and shade
+    # clay style: a red pill with a soft drop shadow and inner light and shade
     w, h, x, y, bw, bh = 360, 96, 20, 14, 320, 62
     serif = "'Playfair', Georgia, serif"
     defs = (
@@ -191,18 +191,18 @@ def build_portfolio_button():
         '<filter id="clay" x="0" y="0" width="100%" height="100%">'
         '<feOffset dx="5" dy="6" in="SourceAlpha" result="o1"/><feGaussianBlur stdDeviation="5" in="o1" result="b1"/>'
         '<feComposite operator="arithmetic" k2="-1" k3="1" in="b1" in2="SourceAlpha" result="hi"/>'
-        '<feFlood flood-color="#FFFFFF" flood-opacity="0.9"/><feComposite operator="in" in2="hi" result="light"/>'
+        '<feFlood flood-color="#FF8A80" flood-opacity="0.9"/><feComposite operator="in" in2="hi" result="light"/>'
         '<feOffset dx="-5" dy="-7" in="SourceAlpha" result="o2"/><feGaussianBlur stdDeviation="6" in="o2" result="b2"/>'
         '<feComposite operator="arithmetic" k2="-1" k3="1" in="b2" in2="SourceAlpha" result="sh"/>'
-        '<feFlood flood-color="#B9AFA3" flood-opacity="0.8"/><feComposite operator="in" in2="sh" result="shade"/>'
+        '<feFlood flood-color="#7A1416" flood-opacity="0.8"/><feComposite operator="in" in2="sh" result="shade"/>'
         '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="light"/><feMergeNode in="shade"/></feMerge>'
         "</filter>"
     )
     body = (
         f"<style>{font_face('Playfair', 'playfair-italic.woff', 'italic')}</style>"
-        f'<g filter="url(#drop)"><rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="31" fill="{INK}" filter="url(#clay)"/></g>'
-        + text(x + 34, y + 40, "Personal portfolio", 24, "#1A1414", serif, 500, extra='font-style="italic"')
-        + text(x + bw - 32, y + 39, "→", 22, RED, SANS, 400, anchor="end")
+        f'<g filter="url(#drop)"><rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="31" fill="{RED}" filter="url(#clay)"/></g>'
+        + text(x + 34, y + 40, "Personal portfolio", 24, "#FFF4EA", serif, 500, extra='font-style="italic"')
+        + text(x + bw - 32, y + 39, "→", 22, "#FFF4EA", SANS, 400, anchor="end")
     )
     write("portfolio.svg", svg(w, h, body, defs=defs, title="Personal portfolio"))
 
