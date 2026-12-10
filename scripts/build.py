@@ -305,7 +305,7 @@ def build_card(theme, offline):
     )
     quote = (
         f"<style>{style}</style>"
-        + text(x, 150, "ALWAYS CHOOSE", 14, c["muted"], MONO, 600, extra='letter-spacing="6"')
+        + text(x, 146, "ALWAYS CHOOSE", 22, c["ink"], MONO, 700, extra='letter-spacing="7"')
         + text(x - 4, 226, "the harder right", 66, c["red"], serif, 500, extra='font-style="italic"')
         + text(x, 268, "than", 24, c["muted"], serif, 500, extra='font-style="italic"')
         + f'<rect x="{x + 62}" y="260" width="{width - x - 110:.0f}" height="1" fill="{c["rule"]}"/>'
