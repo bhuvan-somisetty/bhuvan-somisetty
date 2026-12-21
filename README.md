@@ -35,7 +35,7 @@
 - **[OpenSourceX](https://opensource-x.vercel.app)** - Intelligence layer for open source: paid programs re-verified twice a day, an AI guide, interview practice and deadline emails
 - **[Collabry](https://joincollabry.vercel.app)** - Find collaborators, learn live, form teams and ship, with role-based teams, chat and video calls
 - **[AI-Trip-Optimizer](https://github.com/bhuvan-somisetty/AI-Trip-Optimizer)** - AI trip planner for India with real fares, an explainable trade-off ledger and festival fare alerts, built in a team of two ([live](https://ai-trip-optimizer.vercel.app))
-- **[AlphaGuard AI](https://alphaguard-v2.vercel.app/welcome)** - Family safety and parental control with geofencing alerts, a parent dashboard and a mobile app
+- **[AlphaGuard AI](https://github.com/bhuvan-somisetty/alphaguard-ai)** - Family-safety Android app with parent and child modes: live map, SOS with photos, screen time rules, chat and calls ([download app](https://github.com/bhuvan-somisetty/alphaguard-ai/releases/latest))
 - **[ResumeIQ](https://resumeiq-ai-eight.vercel.app)** - AI resume analyzer: 0-100 score, ATS audit, job-match gaps and rewrites
 - **[ClubSphere](https://github.com/bhuvan-somisetty/CLUBSPHERE_)** - Campus club app with events, QR attendance, budgets and an XP leaderboard, built as a team ([live](https://clubsphere-two.vercel.app/))
 - **[Nexaris](https://github.com/bhuvan-somisetty/nexaris)** - Full-stack e-commerce storefront with a NestJS API ([live](https://nexaris-shopping.vercel.app/))
